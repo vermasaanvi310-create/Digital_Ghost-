@@ -1,0 +1,6 @@
+{
+  "name": "Digital Ghost",
+  "description": "AI-powered digital identity exposure simulator that reveals what your online footprint exposes and how to protect it.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">Digital Ghost</string>
+    <string name="tagline">Your identity leaves traces. Discover your digital ghost.</string>
+    <string name="subtitle_concept">Your digital footprint is bigger than you think. Discover what your digital shadow reveals.</string>
+    <string name="cta_start_scan">Start Footprint Scan</string>
+    <string name="cta_try_demo">Explore Demo Case</string>
+    <string name="cta_run_analysis">Analyze Footprint</string>
+    <string name="cta_rescan_compare">Re-Scan &amp; Compare</string>
+    <string name="cta_clear_data">Clear All Scan Data</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_scanner">Scanner</string>
+    <string name="nav_shadow_map">Shadow Map</string>
+    <string name="nav_stranger">Stranger</string>
+    <string name="nav_protect">Protect</string>
+    <string name="title_privacy_settings">Privacy Settings</string>
+    <string name="stranger_headline">WHAT COULD A STRANGER DISCOVER?</string>
+    <string name="heuristic_disclaimer">Heuristic simulation only — not a verified measure of compromise, breach status, or real-world exposure.</string>
+    <string name="demo_banner_label">DEMO SCENARIO · FICTIONAL DATA</string>
+    <string name="cd_hero_visual">Abstract digital identity network silhouette</string>
+    <string name="cd_stranger_visual">Prism lens refracting identity fragments</string>
+    <string name="cd_privacy_settings">Open privacy settings</string>
+    <string name="cd_home_landing">Return to overview</string>
+    <string name="cd_navigate_back">Navigate back</string>
+    <string name="cd_attach_file">Upload text document</string>
+    <string name="cd_attach_image">Attach screenshot for analysis</string>
+    <string name="cd_remove_attachment">Remove attachment</string>
+    <string name="title_plans_billing">Plans &amp; Billing</string>
+    <string name="cd_plans_billing">Open plans and subscription billing</string>
+    <string name="cta_sign_in_google">Sign in with Google</string>
+    <string name="cta_sign_out">Sign Out</string>
+    <string name="billing_test_mode_banner">STRIPE TEST MODE · Server-verified entitlements only</string>
+</resources>

@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Digital Ghost user profile metadata. Billing entitlements are strictly isolated in /entitlements/{userId}.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID" },
+        "displayName": { "type": "string", "description": "User display name (1-100 chars)" },
+        "email": { "type": "string", "description": "Optional user email address" },
+        "photoUrl": { "type": "string", "description": "Optional Google profile photo URL" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on creation (immutable)" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated on profile edit" }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "Entitlement": {
+      "title": "Entitlement",
+      "description": "Server-verified subscription tier and Stripe linkage. Read-only to owner; written exclusively by stripe-backend via Admin SDK.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "plan": { "type": "string", "enum": ["FREE", "PRO", "PREMIUM"] },
+        "subscriptionStatus": { "type": "string", "enum": ["none", "active", "trialing", "past_due", "canceled", "incomplete"] },
+        "stripeCustomerId": { "type": "string" },
+        "stripeSubscriptionId": { "type": "string" },
+        "stripePriceId": { "type": "string" },
+        "cancelAtPeriodEnd": { "type": "boolean" },
+        "currentPeriodEnd": { "type": "string", "format": "date-time" },
+        "lastEventId": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "plan", "subscriptionStatus", "cancelAtPeriodEnd", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Read-only verified Stripe payment event metadata written exclusively by stripe-backend webhook handler.",
+      "type": "object",
+      "properties": {
+        "eventType": { "type": "string" },
+        "plan": { "type": "string", "enum": ["FREE", "PRO", "PREMIUM"] },
+        "amountTotal": { "type": "integer" },
+        "currency": { "type": "string" },
+        "status": { "type": "string" },
+        "stripeSessionId": { "type": "string" },
+        "stripeSubscriptionId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventType", "plan", "amountTotal", "currency", "status", "createdAt"]
+    },
+    "StripeEvent": {
+      "title": "StripeEvent",
+      "description": "Server-only idempotency log of processed Stripe webhook event IDs.",
+      "type": "object",
+      "properties": {
+        "eventType": { "type": "string" },
+        "processedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventType", "processedAt"]
+    },
+    "PlanCatalogItem": {
+      "title": "PlanCatalogItem",
+      "description": "Public read-only plan catalog metadata synchronized from backend configuration.",
+      "type": "object",
+      "properties": {
+        "tier": { "type": "string", "enum": ["FREE", "PRO", "PREMIUM"] },
+        "displayName": { "type": "string" },
+        "monthlyPriceLabel": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["tier", "displayName", "monthlyPriceLabel", "description"]
+    },
+    "SavedScanSummary": {
+      "title": "SavedScanSummary",
+      "description": "User-saved footprint scan summary (no passwords or raw sensitive attachments stored).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "label": { "type": "string" },
+        "overallScore": { "type": "integer" },
+        "executiveSummary": { "type": "string" },
+        "directCount": { "type": "integer" },
+        "inferredCount": { "type": "integer" },
+        "demoFlag": { "type": "boolean" },
+        "modelUsed": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "label", "overallScore", "executiveSummary", "directCount", "inferredCount", "demoFlag", "modelUsed", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile isolated by UID. Billing fields are prohibited here."
+    },
+    "/entitlements/{userId}": {
+      "schema": { "$ref": "#/entities/Entitlement" },
+      "description": "Server-verified subscription entitlements; read-only to the owning user, writable only by Admin SDK."
+    },
+    "/users/{userId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Server-written Stripe payment metadata history; read-only to the owning user."
+    },
+    "/users/{userId}/scans/{scanId}": {
+      "schema": { "$ref": "#/entities/SavedScanSummary" },
+      "description": "Optional user-saved scan summaries when ephemeral mode is turned off."
+    },
+    "/plans/{planId}": {
+      "schema": { "$ref": "#/entities/PlanCatalogItem" },
+      "description": "Public read-only plan tier descriptions; writable only by Admin SDK."
+    },
+    "/stripeEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/StripeEvent" },
+      "description": "Internal webhook idempotency ledger denied to all clients."
+    }
+  }
+}

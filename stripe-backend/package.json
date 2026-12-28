@@ -1,0 +1,23 @@
+{
+  "name": "digital-ghost-stripe-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone Node.js + Express backend for Digital Ghost Stripe Checkout, verified webhooks, and Firestore entitlement sync.",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "check": "node --check src/config.js && node --check src/firebase.js && node --check src/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "firebase-admin": "^14.7.0",
+    "stripe": "^17.5.0"
+  }
+}
